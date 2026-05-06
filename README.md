@@ -102,6 +102,10 @@ The application should now be running on `http://localhost:3000`.
   - `POST /api/bookings` - Create a new booking
   - `GET /api/bookings` - Get all bookings for the authenticated user
 
+## 🧪 API Test Report
+The Postman API test report is available here:
+📄 [View Test Report](./docs/api-test-report.pdf)
+
 ## Contributing
 
 Contributions are welcome! Please open an issue or submit a pull request for any improvements or bug fixes.
