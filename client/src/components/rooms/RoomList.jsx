@@ -21,14 +21,27 @@ const RoomList = () => {
         fetchRooms();
     }, []);
 
-    if (loading) return <div>Loading rooms...</div>;
-    if (error) return <div>Unable to load rooms: {error}</div>;
-    if (rooms.length === 0) return <div>No rooms available.</div>;
+    if (loading) return (
+        <div className="text-center py-5">
+            <div className="spinner-border" style={{ color: '#e94560' }} role="status"></div>
+            <p className="mt-2 text-muted">Loading rooms...</p>
+        </div>
+    );
+
+    if (error) return (
+        <div className="alert alert-danger text-center">{error}</div>
+    );
+
+    if (rooms.length === 0) return (
+        <div className="alert alert-info text-center">No rooms available.</div>
+    );
 
     return (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1rem' }}>
+        <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
             {rooms.map((room) => (
-                <RoomCard key={room._id} room={room} />
+                <div className="col" key={room._id}>
+                    <RoomCard room={room} />
+                </div>
             ))}
         </div>
     );
