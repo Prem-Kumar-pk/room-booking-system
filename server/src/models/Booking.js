@@ -24,10 +24,11 @@ const bookingSchema = new mongoose.Schema({
         required: true,
         min: 1
     },
-    createdAt: {
-        type: Date,
-        default: Date.now
+    status: {
+        type: String,
+        enum: ['confirmed', 'pending', 'cancelled'],
+        default: 'confirmed'
     }
-});
+}, { timestamps: true });
 
 module.exports = mongoose.model('Booking', bookingSchema);

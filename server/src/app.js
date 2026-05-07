@@ -3,6 +3,7 @@ const cors = require('cors');
 const authRoutes = require('./routes/authRoutes');
 const roomRoutes = require('./routes/roomRoutes');
 const bookingRoutes = require('./routes/bookingRoutes');
+const errorMiddleware = require('./middleware/errorMiddleware');
 
 const app = express();
 
@@ -14,17 +15,10 @@ app.use('/api/auth', authRoutes);
 app.use('/api/rooms', roomRoutes);
 app.use('/api/bookings', bookingRoutes);
 
-// Health check
 app.get('/', (req, res) => {
     res.json({ message: 'Room Booking API is running' });
 });
 
-// Global error handler
-app.use((err, req, res, next) => {
-    res.status(err.statusCode || 500).json({
-        success: false,
-        message: err.message || 'Internal Server Error'
-    });
-});
+app.use(errorMiddleware);
 
-module.exports = app; 
+module.exports = app;

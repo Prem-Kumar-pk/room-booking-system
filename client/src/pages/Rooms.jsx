@@ -1,31 +1,18 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import RoomList from '../components/rooms/RoomList';
 
 const Rooms = () => {
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-
-    useEffect(() => {
-        const fetchRooms = async () => {
-            try {
-                // Fetch rooms from the API
-                setLoading(false);
-            } catch (err) {
-                setError(err.message);
-                setLoading(false);
-            }
-        };
-
-        fetchRooms();
-    }, []);
-
-    if (loading) return <div>Loading...</div>;
-    if (error) return <div>Error: {error}</div>;
-
     return (
         <div>
-            <h1>Available Rooms</h1>
-            <RoomList />
+            <div style={{ background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)', padding: '3rem 0', color: '#fff' }}>
+                <div className="container">
+                    <h1 style={{ fontWeight: '800' }}>🛏️ Available Rooms</h1>
+                    <p style={{ color: '#ccc' }}>Choose from our selection of rooms</p>
+                </div>
+            </div>
+            <div className="container py-5">
+                <RoomList />
+            </div>
         </div>
     );
 };
