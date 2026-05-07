@@ -24,7 +24,7 @@ const App = () => {
           {/* Protected routes */}
           <Route element={<ProtectedRoute />}>
             <Route path="/bookings" element={<BookingPage />} />
-            <Route path="/bookings/new/:roomId" element={<BookingPage />} />  {/* ✅ new route */}
+            <Route path="/bookings/new/:roomId" element={<BookingPage />} />
             <Route path="/dashboard" element={<Dashboard />} />
           </Route>
         </Routes>
